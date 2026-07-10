@@ -1,0 +1,123 @@
+/**
+ * OT WorkTime — Design tokens
+ * ------------------------------------------------------------
+ * แนวคิด: Navy/Light-blue เป็นสีหลัก (ความน่าเชื่อถือ, อุตสาหกรรม)
+ * เขียว/เหลือง/แดง สงวนไว้ใช้เฉพาะ "สื่อความหมายสถานะ" เท่านั้น (MD3 principle)
+ * ทุก token มีคู่ light/dark ครบ ไม่มีการ hardcode สีในไฟล์อื่น
+ */
+
+:root {
+  /* ---- Brand ramp: Navy ---- */
+  --navy-50: #E6F1FB;
+  --navy-100: #B5D4F4;
+  --navy-200: #85B7EB;
+  --navy-400: #378ADD;
+  --navy-600: #185FA5;
+  --navy-800: #0C447C;
+  --navy-900: #042C53;
+
+  /* ---- Status ramps ---- */
+  --green-500: #639922;
+  --green-700: #3B6D11;
+  --amber-500: #EF9F27;
+  --amber-700: #854F0B;
+  --red-500: #E24B4A;
+  --red-700: #A32D2D;
+
+  /* ---- Surfaces (Light mode) ---- */
+  --surface-0: #F3F6FA;      /* พื้นหลังหน้าจอ */
+  --surface-1: #FFFFFF;      /* การ์ด */
+  --surface-2: #EDF3FA;      /* การ์ดรอง / แถบ */
+  --surface-header: linear-gradient(180deg, var(--navy-800), var(--navy-900));
+
+  /* ---- Text (Light mode) ---- */
+  --text-primary: #16202B;
+  --text-secondary: #5A6B7A;
+  --text-muted: #93A2AF;
+  --text-on-header: #FFFFFF;
+  --text-on-header-muted: rgba(255,255,255,0.75);
+
+  /* ---- Border ---- */
+  --border: rgba(22,32,43,0.10);
+  --border-strong: rgba(22,32,43,0.18);
+
+  /* ---- Semantic (สื่อความหมายเท่านั้น) ---- */
+  --status-safe-bg: #EAF3DE;
+  --status-safe-text: var(--green-700);
+  --status-safe-fill: var(--green-500);
+  --status-warning-bg: #FAEEDA;
+  --status-warning-text: var(--amber-700);
+  --status-warning-fill: var(--amber-500);
+  --status-danger-bg: #FCEBEB;
+  --status-danger-text: var(--red-700);
+  --status-danger-fill: var(--red-500);
+
+  /* ---- Layout ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 3px rgba(16,32,55,0.06), 0 1px 2px rgba(16,32,55,0.04);
+  --shadow-raised: 0 6px 20px rgba(16,32,55,0.12);
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+
+  /* ---- Typography ---- */
+  --font-family: 'Kanit', 'Noto Sans Thai', system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+/* ---- Dark mode ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --surface-0: #0E1620;
+    --surface-1: #182330;
+    --surface-2: #1F2C3B;
+    --surface-header: linear-gradient(180deg, #0A2E52, #051B32);
+
+    --text-primary: #EDF2F7;
+    --text-secondary: #A9B7C4;
+    --text-muted: #75828F;
+
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+
+    --status-safe-bg: rgba(99,153,34,0.16);
+    --status-warning-bg: rgba(239,159,39,0.16);
+    --status-danger-bg: rgba(226,75,74,0.16);
+    --status-safe-text: #9CD46B;
+    --status-warning-text: #F5C56B;
+    --status-danger-text: #F19191;
+
+    color-scheme: dark;
+  }
+}
+
+[data-theme='dark'] {
+  --surface-0: #0E1620;
+  --surface-1: #182330;
+  --surface-2: #1F2C3B;
+  --surface-header: linear-gradient(180deg, #0A2E52, #051B32);
+
+  --text-primary: #EDF2F7;
+  --text-secondary: #A9B7C4;
+  --text-muted: #75828F;
+
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+
+  --status-safe-bg: rgba(99,153,34,0.16);
+  --status-warning-bg: rgba(239,159,39,0.16);
+  --status-danger-bg: rgba(226,75,74,0.16);
+  --status-safe-text: #9CD46B;
+  --status-warning-text: #F5C56B;
+  --status-danger-text: #F19191;
+
+  color-scheme: dark;
+}
